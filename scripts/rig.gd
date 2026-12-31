@@ -46,7 +46,8 @@ func _ready() -> void:
 	_bodies = [cm, tm]
 	hero.position = Vector3(0, 3.7, -0.35)
 	cab.add_child(hero)
-	actor = PixelActor.make("hero0", 2.15)
+	actor = PixelActor.make("hero0", 2.65)
+	actor.boost = 1.3 # dark leather has to stand out from the road
 	hero.add_child(actor)
 	for s: float in [-1.0, 1.0]:
 		var l := Models.inst("laser")
@@ -145,7 +146,7 @@ func pose(dt: float) -> void:
 	if _dust <= 0.0:
 		_dust = 0.05
 		for s: float in [-1.6, 1.6]:
-			g.fx.puff(trailer.global_transform * Vector3(s, 0.4, 13.8), Vector3(s * 2.0, 2.0, 6), randf_range(0.5, 0.9), 0.5, Fx.DUST if stage < 2 else Fx.ION)
+			g.fx.puff(trailer.global_transform * Vector3(s, 0.4, 13.8), Vector3(s * 2.0, 2.0, 6), randf_range(0.5, 0.9), 0.5, Fx.DUST if stage < 2 else Fx.FIRE)
 		if boost_t > 0.0:
 			for i in 2:
 				g.fx.puff(cab.global_transform * Vector3(2.0, 4.6, 1.45 + i * 0.8), Vector3(1, 6, 10), 0.6, 0.35, Fx.FIRE)
@@ -170,7 +171,7 @@ func hurt(amount: float, raw := false) -> void:
 	if amount >= 1.5:
 		hurt_flash = 1.0
 		g.fx.shake = minf(g.fx.shake + 0.1 + amount * 0.012, 1.0)
-		g.sfx.play("hurt", -7.0)
+		g.sfx.play("hurt", -10.0)
 		g.hud.hurt = 1.0
 	if hp <= 0.0:
 		hp = 0.0

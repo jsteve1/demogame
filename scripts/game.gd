@@ -8,9 +8,9 @@ const LEVEL := 2
 const PAUSE := 3
 const DEAD := 4
 const STAGES: Array[Dictionary] = [
-	{level = 1, name = "GREENHORN", line = ""},
-	{level = 8, name = "ROAD CAPTAIN", line = "Four barrels. Zero patience. Armored rig online."},
-	{level = 18, name = "CIRCUIT SAINT", line = "Prism cannon arm. Hover drive. Laser turrets hot."},
+	{level = 1, name = "JUNKER", line = ""},
+	{level = 8, name = "ROAD CAPTAIN", line = "Leather on. Both barrels loaded. Armored rig online."},
+	{level = 18, name = "HALF MACHINE", line = "Half man. Half steel. Shoulder burner lit."},
 ]
 const SAVE := "user://hellhaul.cfg"
 
@@ -36,6 +36,7 @@ var hud: Hud
 var cam := Camera3D.new()
 var zoom := 1.0
 var bot: Node
+var keep_best := true ## tests turn this off so they never touch the real record
 var _cam_x := 0.0
 var _t := 0.0
 var _slow := 1.0
@@ -110,6 +111,7 @@ func start() -> void:
 	new_best = false
 	owned = {chatter = 1}
 	evolved = {}
+	rig.stage = 0 # before _restat, or the last run's form bonus carries over
 	_restat()
 	world.reset()
 	horde.reset()
@@ -147,13 +149,13 @@ func _check_stage() -> void:
 	_slow = 0.25
 	sfx.play("evolve", -2.0, 0.0, 0.8)
 	var at := Vector3(rig.x, 1.0, rig.z)
-	fx.explosion(at, 9.0, Fx.ION if n == 2 else Fx.FIRE)
-	fx.ring(at, 26.0, 0.45, Color(0.6, 0.95, 1, 0.35))
+	fx.explosion(at, 9.0, Fx.FIRE)
+	fx.ring(at, 26.0, 0.45, Color(1, 0.6, 0.25, 0.35))
 	horde.blast(at, 24.0, 120.0 * n, 30.0)
 
 
 func need() -> int:
-	return 4 + level * 3 + int(level * level * 0.45)
+	return 4 + level * 3 + int(level * level * 0.3)
 
 
 func gain(v: int) -> void:
@@ -216,7 +218,7 @@ func die() -> void:
 	var cfg := ConfigFile.new()
 	for k: String in best:
 		cfg.set_value("best", k, best[k])
-	if bot == null:
+	if bot == null and keep_best:
 		cfg.save(SAVE)
 
 

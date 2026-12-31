@@ -88,7 +88,7 @@ func reset() -> void:
 
 func scale_hp() -> float:
 	var m: float = g.time / 60.0
-	return 1.0 + m * 0.42 + m * m * 0.085
+	return 1.0 + m * 0.34 + m * m * 0.06
 
 
 func tick(dt: float) -> void:
@@ -127,7 +127,7 @@ func _direct(dt: float) -> void:
 		# pressure swells and eases on a 45 second cycle
 		var swell := 0.65 + 0.35 * sin(t * TAU / 45.0)
 		_spawn = maxf(1.05 - t * 0.0024, 0.24) / (0.6 + swell)
-		var n := 1 + int(t / 100.0)
+		var n := 1 + int(t / 170.0)
 		if randf() < 0.13:
 			n += 3
 		for i in mini(n, 5):
@@ -322,7 +322,7 @@ func _contact(e: Foe) -> void:
 	g.fx.puff(at, Vector3.ZERO, 0.8, 0.14, [Color(1, 0.95, 0.6, 0)])
 	g.sfx.play("clang", -8.0)
 	if not boosting:
-		rig.hurt(e.d.dmg * (1.5 if e.elite else 1.0) * (0.35 if slam > 6.0 else 1.0) * (1.0 + g.time * 0.0012))
+		rig.hurt(e.d.dmg * (1.5 if e.elite else 1.0) * (0.35 if slam > 6.0 else 1.0) * (1.0 + g.time * 0.0006))
 	damage(e, ram)
 
 
@@ -336,7 +336,7 @@ func _board(e: Foe) -> void:
 	e.side = signf(e.p.x - g.rig.x) if absf(e.p.x - g.rig.x) > 0.1 else 1.0
 	g.fx.debris(e.p, Look.PINK, 3, 6.0)
 	g.fx.text(e.p, "BOARDED!", Look.PINK, 1.1)
-	g.sfx.play("warn", -9.0)
+	g.sfx.play("warn", -12.0)
 
 
 func _ride(e: Foe, dt: float) -> void:

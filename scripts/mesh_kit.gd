@@ -11,7 +11,7 @@ var _uv2 := PackedVector2Array()
 var _s := PackedFloat32Array()
 var _part := 0
 var _ids := PackedInt32Array()
-var _id := 0
+var group := 0 ## when baking sprites, lines are only drawn between different groups or colours
 var xf := Transform3D.IDENTITY ## applied to everything added after it is set
 
 
@@ -41,14 +41,13 @@ func _tri(a: Vector3, b: Vector3, c: Vector3, hint: Vector3, col: Color,
 		_n.append((xf.basis * n).normalized())
 		_c.append(lin)
 		_uv2.append(size)
-		_ids.append(_id)
+		_ids.append(hash([group, col]))
 	_uv.append(ua)
 	_uv.append(ub)
 	_uv.append(uc)
 
 
 func _end(smooth: bool) -> void:
-	_id += 1
 	var by_pos := {}
 	for i in range(_part, _v.size()):
 		var key := Vector3i((_v[i] * 500.0).round())
@@ -166,12 +165,12 @@ func wheel(at: Vector3, r: float, w: float, hub: Color) -> MeshKit:
 	return self
 
 
-## Same shape with a flat random colour per part, used to find inner lines when baking sprites.
+## Same shape with a flat random colour per group and paint, used to find inner lines when baking sprites.
 func build_ids() -> ArrayMesh:
 	var keep := _c
 	_c = PackedColorArray()
 	for id in _ids:
-		_c.append(Color.from_rgba8((id * 67 + 41) % 251, (id * 131 + 87) % 241, (id * 29 + 13) % 239))
+		_c.append(Color.from_rgba8(id & 255, (id >> 8) & 255, (id >> 16) & 255))
 	var m := build()
 	_c = keep
 	return m

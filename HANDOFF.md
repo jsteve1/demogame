@@ -27,13 +27,15 @@ Fix what you find, rerun the tests, then commit and push to the same branch.
 
 WHAT THE GAME IS
 - Endless chase: a water tanker hunted by raiders, Vampire Survivors style level-ups.
-- Three forms: Greenhorn, Road Captain (level 8), Circuit Saint (level 18).
-- Look: detailed pixel sprite characters in an inked, cel-shaded 3D world.
+- Three forms: Junker (a nobody), Road Captain (level 8: leather jacket, shotgun), Half Machine
+  (level 18: same man, half steel, glowing eye, shoulder flamethrower).
+- Look: gritty arcade pixel sprites (real proportions, dark paint, hot red edge light) in an
+  inked, cel-shaded 3D world.
 - Keep it original. Driver Juno Pike, raiders the Magpies, boss the Foundry. Do not add
   real actors or characters, vehicles or logos from films or other games.
 
 KNOWN LIMITS
-- Never run on a real graphics card. Nobody has listened to the sound.
+- Frame rate and sound levels were measured on an RTX 2080 PC. No person has judged the mix by ear.
 - Sprites are baked from 3D sculpts (tools/sprite_people.gd), not hand painted.
-- Difficulty was tuned with a bot that picks upgrades at random.
+- Difficulty was tuned with bots (`--smart` picks upgrades sensibly), not people.
 ```

@@ -40,6 +40,8 @@ var _hero_cd := 0.0
 var _hero_yaw := 0.0
 var _laser_cd := 0.0
 var _laser_side := 0
+var _burner_cd := 0.0
+var _burner_t := 0.0
 
 
 func reset() -> void:
@@ -116,7 +118,7 @@ func _aim(from: Vector3, reach: float) -> Horde.Foe:
 	return g.horde.nearest(from, reach)
 
 
-## The driver's own gun changes with each stage: flares, blunderbuss, prism beam.
+## The driver's own gun changes with each stage: flares, shotgun, then a rail cannon and a shoulder flamethrower.
 func _tick_hero(dt: float) -> void:
 	var rig: Rig = g.rig
 	var st: Dictionary = g.stats
@@ -148,6 +150,7 @@ func _tick_hero(dt: float) -> void:
 				_laser(from + aim * 1.4, aim, 48.0 * st.area, (38.0 + lvl * 3.2) * st.dmg, 0.42)
 	if rig.stage < 2:
 		return
+	_burner(target, from, aim, dt)
 	_laser_cd -= dt * st.rate
 	for l in rig.lasers:
 		var t: Horde.Foe = g.horde.nearest(l.global_position, 36.0)
@@ -164,10 +167,33 @@ func _tick_hero(dt: float) -> void:
 			_laser(l.global_position + Vector3(0, 0.8, 0) + d, d, 38.0, (11.0 + lvl * 0.8) * st.dmg, 0.17)
 
 
+## Short belches of fire from the right shoulder at anyone close.
+func _burner(target: Horde.Foe, from: Vector3, aim: Vector3, dt: float) -> void:
+	var st: Dictionary = g.stats
+	var reach: float = 14.0 * st.area
+	_burner_cd -= dt * st.rate
+	_burner_t -= dt
+	if _burner_cd <= 0.0 and target and target.p.distance_to(from) < reach:
+		_burner_cd = 2.4
+		_burner_t = 0.9
+	if _burner_t <= 0.0:
+		return
+	var at := from + aim.cross(Vector3.UP) * 0.7 + Vector3(0, 1.0, 0) + aim
+	if randf() < dt * 45.0:
+		g.fx.puff(at, aim.rotated(Vector3.UP, randf_range(-0.22, 0.22)) * reach * randf_range(2.6, 3.4) + Vector3(0, -5.0, 0), randf_range(0.4, 0.65), 0.42, Fx.FIRE, 1.3)
+	for e: Horde.Foe in g.horde.foes:
+		var to := e.p - from
+		to.y = 0.0
+		if not e.dead and to.length() < reach + e.r and to.normalized().dot(aim) > 0.88:
+			e.burn = maxf(e.burn, (9.0 + g.level * 0.7) * st.dmg)
+			e.burn_t = 1.8
+	g.sfx.play("flame", -17.0)
+
+
 func _laser(from: Vector3, dir: Vector3, reach: float, dmg: float, width: float) -> void:
-	for e in _bullet(from, dir, reach, dmg, 99, Color(0.3, 0.85, 1.0), width):
-		g.fx.puff(e.p + Vector3(0, 1, 0), Vector3(0, 3, 3), 0.5, 0.16, Fx.ION)
-	g.fx.beam(from, from + dir * reach - Vector3(0, from.y - 0.6, 0), width * 0.45, Color(0.95, 1, 1), 0.09)
+	for e in _bullet(from, dir, reach, dmg, 99, Color(1.0, 0.45, 0.15), width):
+		g.fx.puff(e.p + Vector3(0, 1, 0), Vector3(0, 3, 3), 0.5, 0.16, Fx.FIRE)
+	g.fx.beam(from, from + dir * reach - Vector3(0, from.y - 0.6, 0), width * 0.45, Color(1, 0.96, 0.85), 0.09)
 	g.sfx.play("laser", -13.0 if width > 0.3 else -20.0, 0.08, 0.8 if width > 0.3 else 1.4)
 
 

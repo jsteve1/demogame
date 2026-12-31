@@ -2,7 +2,10 @@ class_name Sfx
 extends Node
 ## Small voice pool with per-sound rate limits, plus engine and music loops.
 
-const GAP := {"shot": 0.045, "hit": 0.05, "zap": 0.08, "boom": 0.06, "pickup": 0.035, "flame": 0.12, "saw": 0.12, "clang": 0.08}
+const GAP := {"shot": 0.045, "hit": 0.05, "zap": 0.08, "boom": 0.06, "pickup": 0.05, "hurt": 0.35, "warn": 0.9, "flame": 0.12, "saw": 0.12, "clang": 0.08}
+
+## These skip the fight bus so they are always heard over the guns.
+const CUES := ["pickup", "levelup", "select", "hurt", "boost", "horn", "warn", "evolve", "gameover", "bigboom"]
 
 var muted := false
 var _streams := {}
@@ -20,6 +23,17 @@ func _ready() -> void:
 	var lim := AudioEffectHardLimiter.new()
 	lim.ceiling_db = -5.0
 	AudioServer.add_bus_effect(0, lim)
+	# guns and blasts share a bus that eases itself down as a fight fills up
+	AudioServer.add_bus()
+	AudioServer.set_bus_name(1, "Fight")
+	AudioServer.set_bus_send(1, "Master")
+	AudioServer.set_bus_volume_db(1, -3.0)
+	var comp := AudioEffectCompressor.new()
+	comp.threshold = -22.0
+	comp.ratio = 5.0
+	comp.attack_us = 4000.0
+	comp.release_ms = 180.0
+	AudioServer.add_bus_effect(1, comp)
 	for f in ["shot", "shotgun", "boom", "bigboom", "zap", "harpoon", "rocket", "pickup", "levelup", "select", "hit", "clang", "flame", "saw", "hurt", "boost", "horn", "warn", "evolve", "gameover", "laser"]:
 		_streams[f] = load("res://assets/audio/%s.wav" % f)
 	for i in 20:
@@ -52,6 +66,7 @@ func play(id: String, db := 0.0, vary := 0.08, pitch := 1.0) -> void:
 	var v := _voices[_next]
 	_next = (_next + 1) % _voices.size()
 	v.stream = _streams[id]
+	v.bus = "Master" if CUES.has(id) else "Fight"
 	v.volume_db = db
 	v.pitch_scale = maxf(pitch * randf_range(1.0 - vary, 1.0 + vary), 0.05)
 	v.play()

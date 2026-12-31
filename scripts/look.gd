@@ -15,6 +15,7 @@ const VIOLET := Color("9a62e8")
 const PLUM := Color("7a4a9e")
 const LIME := Color("b8f03c")
 const SKY := Color("58d8f0")
+const EMBER := Color("ff7a2e")
 const PINK := Color("ff5fa2")
 
 static var _noise: Texture2D

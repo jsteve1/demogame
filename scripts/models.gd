@@ -104,11 +104,11 @@ func _trailer2(k: MeshKit) -> void:
 			k.box(Vector3(s * 2.12, 1.15, 1.0 + i * 2.0), Vector3(0.12, 0.7, 0.4), Look.CREAM, MeshKit.rot(24, 0, s * -10))
 
 
-## Stage 3: the hauler reborn as a hovering ceramic warship.
+## Stage 3: the hauler rebuilt as a hovering slab of dark steel with a furnace inside.
 func _cab3(k: MeshKit) -> void:
-	var white := Color("eef2ff")
-	var blue := Color("3a55c8")
-	var glow := Color(Look.SKY, 0)
+	var white := Color("8d919c")
+	var blue := Color("35323d")
+	var glow := Color(Look.EMBER, 0)
 	k.box(Vector3(0, 1.3, 0.3), Vector3(3.5, 0.9, 6.6), white, Basis.IDENTITY, Vector2(0.86, 0.94))
 	k.box(Vector3(0, 1.3, -3.7), Vector3(3.3, 0.8, 1.9), blue, Basis.IDENTITY, Vector2(0.4, 0.25), Vector2(0, 0.55))
 	k.box(Vector3(0, 2.5, -0.2), Vector3(3.0, 1.5, 4.0), white, Basis.IDENTITY, Vector2(0.62, 0.55), Vector2(0, 0.7))
@@ -122,9 +122,9 @@ func _cab3(k: MeshKit) -> void:
 
 
 func _trailer3(k: MeshKit) -> void:
-	var white := Color("eef2ff")
-	var blue := Color("3a55c8")
-	var glow := Color(Look.SKY, 0)
+	var white := Color("8d919c")
+	var blue := Color("35323d")
+	var glow := Color(Look.EMBER, 0)
 	k.box(Vector3(0, 1.3, 7.0), Vector3(3.2, 0.8, 14.4), blue, Basis.IDENTITY, Vector2(0.85, 0.98))
 	for i in 3:
 		var z := 2.3 + i * 4.7
@@ -142,11 +142,11 @@ func _trailer3(k: MeshKit) -> void:
 
 
 func _laser(k: MeshKit) -> void:
-	k.ball(Vector3(0, 0.3, 0), Vector3(0.4, 0.3, 0.4), Color("3a55c8"))
-	k.box(Vector3(0, 0.6, 0), Vector3(0.42, 0.36, 0.9), Color("eef2ff"))
+	k.ball(Vector3(0, 0.3, 0), Vector3(0.4, 0.3, 0.4), Color("35323d"))
+	k.box(Vector3(0, 0.6, 0), Vector3(0.42, 0.36, 0.9), Color("8d919c"))
 	for s: float in [-1.0, 1.0]:
-		k.box(Vector3(s * 0.17, 0.62, -0.85), Vector3(0.09, 0.2, 1.0), Color("eef2ff"))
-	k.box(Vector3(0, 0.62, -0.8), Vector3(0.12, 0.1, 1.1), Color(Look.SKY, 0))
+		k.box(Vector3(s * 0.17, 0.62, -0.85), Vector3(0.09, 0.2, 1.0), Color("8d919c"))
+	k.box(Vector3(0, 0.62, -0.8), Vector3(0.12, 0.1, 1.1), Color(Look.EMBER, 0))
 
 
 func _bigwheel(k: MeshKit) -> void:

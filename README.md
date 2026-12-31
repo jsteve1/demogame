@@ -24,8 +24,9 @@ Guns aim and fire on their own. Swerve hard to throw off raiders who climb aboar
 
 ## What's in it
 
-- **Three forms** for the driver, Juno Pike, and the rig: Greenhorn, Road Captain
-  (level 8) and Circuit Saint (level 18), a hovering warship with laser turrets.
+- **Three forms** for the driver, Juno Pike, and the rig: Junker, Road Captain
+  (level 8, leather jacket and shotgun) and Half Machine (level 18, half steel, with a rail
+  cannon, a shoulder flamethrower and a hovering rig with laser turrets).
 - **8 weapons**, 10 rig upgrades and 3 hired crew. A maxed weapon evolves if you own its partner upgrade.
 - **5 raider types**, gold elites, and a boss every three minutes.
 - **4 regions** that change as you drive.
@@ -45,8 +46,14 @@ Guns aim and fire on their own. Swerve hard to throw off raiders who climb aboar
 Character sheets are plain PNGs, so you can paint over them. To rebuild them from the sculpts:
 
 ```bash
-godot --path . -s tools/bake_sprites.gd && python3 tools/pack_sprites.py
+godot --path . -s tools/bake_sprites.gd
 ```
+
+```bash
+godot --headless --path . -s tools/pack_sprites.gd
+```
+
+Add `-- hero0 hero1` to either one to redo only those characters.
 
 `python3 tools/make_audio.py` rebuilds the sounds and music.
 
@@ -60,7 +67,12 @@ godot --headless --fixed-fps 60 --path . -s tests/input_test.gd
 godot --headless --fixed-fps 30 --path . -- --bot --secs=300
 ```
 
+```bash
+godot --path . -- --bot --perf --god --level=9 --at=480 --secs=525
+```
+
 The first checks the controls. The second lets a bot play a run and prints its progress.
+The third measures the real frame rate in a crowded late fight.
 
 To continue work with an AI agent on your own PC, see `HANDOFF.md`.
 

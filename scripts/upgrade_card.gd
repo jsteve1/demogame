@@ -5,6 +5,7 @@ var g
 var o: Dictionary
 var index := 0
 var _in := 0.0
+var _guard := 0.5 ## ignore Space and clicks at first, so boosting never picks a card
 
 
 func setup(game, offer: Dictionary, i: int) -> void:
@@ -16,14 +17,13 @@ func setup(game, offer: Dictionary, i: int) -> void:
 func _ready() -> void:
 	custom_minimum_size = Vector2(330, 470)
 	flat = true
+	disabled = true
 	for s in ["normal", "hover", "pressed", "focus", "hover_pressed", "disabled"]:
 		add_theme_stylebox_override(s, StyleBoxEmpty.new())
 	mouse_entered.connect(grab_focus)
 	var d: Dictionary = Upgrades.DB[o.id]
 	var l := Label.new()
 	l.text = d.evo_desc if o.kind == "evo" else d.up if o.kind == "up" else d.desc
-	l.position = Vector2(30, 338)
-	l.size = Vector2(270, 90)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.add_theme_font_override("font", Look.body())
@@ -31,10 +31,15 @@ func _ready() -> void:
 	l.add_theme_color_override("font_color", Look.INK)
 	l.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(l)
+	# size last: before wrapping is on, a long line would stretch the label past the card
+	l.position = Vector2(30, 338)
+	l.size = Vector2(270, 90)
 
 
 func _process(dt: float) -> void:
 	_in = minf(_in + dt * 5.0, 1.0)
+	_guard -= dt
+	disabled = _guard > 0.0
 	pivot_offset = size * 0.5
 	var on := has_focus()
 	scale = scale.lerp(Vector2.ONE * (1.06 if on else 0.97) * (0.8 + 0.2 * _in), minf(dt * 16.0, 1.0))

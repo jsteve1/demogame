@@ -212,7 +212,7 @@ func _draw_title() -> void:
 	words(self, Vector2(7, 141), "HAUL", 150, Look.CORAL, HORIZONTAL_ALIGNMENT_LEFT, true, 0)
 	words(self, Vector2(0, 132), "HAUL", 150, Look.MUSTARD, HORIZONTAL_ALIGNMENT_LEFT, true, 24)
 	draw_set_transform(Vector2.ZERO)
-	words(self, Vector2(112, size.y * 0.5), "Three drums of clean water. One road. Every thief in the desert.", 28, Look.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false, 6)
+	words(self, Vector2(112, size.y * 0.5), "Three drums of clean water. One road. Every thief in the desert.", 24, Look.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false, 6)
 	var ty := size.y * 0.84
 	words(self, Vector2(112, ty), "Steer WASD   ·   Boost SPACE   ·   Focus fire LEFT MOUSE", 24, Look.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false, 6)
 	if g.best.dist > 0.0:
@@ -229,7 +229,7 @@ func _draw_hud() -> void:
 	slab(self, Rect2(18, 14, w, 16), Color("3a3346"), 8, 4, 0)
 	slab(self, Rect2(18, 14, w * clampf(float(g.xp) / g.need(), 0, 1), 16), Look.LIME, 8, 0, 0)
 	words(self, Vector2(size.x - 40, 70), "LV %d" % g.level, 34, Look.LIME, HORIZONTAL_ALIGNMENT_RIGHT)
-	words(self, Vector2(34, 74), g.STAGES[g.rig.stage].name, 30, [Look.CREAM, Look.MUSTARD, Look.SKY][g.rig.stage])
+	words(self, Vector2(34, 74), g.STAGES[g.rig.stage].name, 30, [Look.CREAM, Look.MUSTARD, Look.EMBER][g.rig.stage])
 	if g.rig.stage < 2:
 		words(self, Vector2(36, 102), "Next form at level %d" % g.STAGES[g.rig.stage + 1].level, 24, Look.CREAM, HORIZONTAL_ALIGNMENT_LEFT, false, 6)
 	words(self, Vector2(size.x * 0.5, 82), clock(g.time), 46, Look.CREAM, HORIZONTAL_ALIGNMENT_CENTER, true, 14)
@@ -237,8 +237,8 @@ func _draw_hud() -> void:
 	words(self, Vector2(size.x - 40, 140), "%d raiders" % g.horde.kills, 30, Look.CREAM, HORIZONTAL_ALIGNMENT_RIGHT, false, 8)
 	# hull and boost
 	var face := Rect2(26, size.y - 172, 144, 144)
-	slab(self, face, [Look.RUST, Look.MUSTARD, Color("3a55c8")][g.rig.stage], 0, 5, 7)
-	draw_texture_rect_region(PixelActor.bust("hero%d" % g.rig.stage), face, Rect2(40, 8, 176, 176))
+	slab(self, face, [Color("8a7a5c"), Look.MUSTARD, Color("7a2f22")][g.rig.stage], 0, 5, 7)
+	draw_texture_rect_region(PixelActor.bust("hero%d" % g.rig.stage), face, Rect2(58, 36, 136, 136))
 	var y := size.y - 58.0
 	var mx: float = g.stats.max_hp
 	var hw := 300.0 + (mx - 100.0) * 0.8
@@ -291,7 +291,7 @@ func _draw_splash() -> void:
 	var f := clampf((2.4 - _splash_t) * 5.0, 0, 1) * clampf(_splash_t * 5.0, 0, 1)
 	var h := 330.0 * f
 	var y := size.y * 0.4
-	var col: Color = [Look.RUST, Color("d98a2b"), Color("3a55c8")][n]
+	var col: Color = [Look.RUST, Color("d98a2b"), Color("7a2f22")][n]
 	draw_rect(Rect2(0, y - h * 0.5 - 10, size.x, h + 20), Look.INK)
 	draw_rect(Rect2(0, y - h * 0.5, size.x, h), col)
 	for i in 22:

@@ -1,6 +1,6 @@
 extends SceneTree
-## Renders the sculpts in sprite_people.gd to raw frames for tools/pack_sprites.py.
-##   godot --path . -s tools/bake_sprites.gd
+## Renders the sculpts in sprite_people.gd to raw frames for tools/pack_sprites.gd.
+##   godot --path . -s tools/bake_sprites.gd [-- hero0 hero1]
 ## Each output image is a 4x2 grid of the eight facings.
 
 const CELL := 512
@@ -34,7 +34,8 @@ func _run() -> void:
 		vp.add_child(m)
 		nodes.append(m)
 	await process_frame
-	for id: String in CAST:
+	var cast: Array = CAST if OS.get_cmdline_user_args().is_empty() else Array(OS.get_cmdline_user_args())
+	for id: String in cast:
 		for f in 6:
 			var kit: MeshKit = people.make(id, f / 4.0 if f < 4 else 0.0, [0.0, 0.0, 0.0, 0.0, 1.0, 0.45][f])
 			vp.size = Vector2i(CELL * 4, CELL * 2)
