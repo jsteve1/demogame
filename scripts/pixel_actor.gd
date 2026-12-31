@@ -10,6 +10,7 @@ static var tint := Color.WHITE ## matches the current region's light
 static var _busts := {}
 
 var flash := 0.0
+var boost := 1.0 ## lifts raiders off dark ground
 var _t := randf() * 4.0
 var _fire := 0.0
 
@@ -66,5 +67,5 @@ func _process(dt: float) -> void:
 	elif _fire > 0.0:
 		col = 5
 	frame = facing * 6 + col
-	modulate = tint.lerp(Color(3, 2.8, 2.4), flash)
+	modulate = (tint * boost).lerp(Color(3, 2.8, 2.4), flash)
 	modulate.a = 1.0

@@ -1,6 +1,6 @@
 extends Node
 ## Plays the game by itself. Run with:
-##   godot --fixed-fps 30 --path . -- --bot [--secs=300] [--shots=DIR] [--every=20] [--god] [--seed=1] [--level=9] [--die=5]
+##   godot --fixed-fps 30 --path . -- --bot [--secs=300] [--shots=DIR] [--every=20] [--god] [--seed=1] [--level=9] [--die=5] [--dist=5500]
 ## Prints progress, saves screenshots, and exits when the run ends.
 
 var g
@@ -9,6 +9,7 @@ var every := 20.0
 var shots := ""
 var god := false
 var die_at := INF
+var skip := 0.0
 var warp := 1
 var _next := 0.0
 var _clock := 0.0
@@ -30,9 +31,13 @@ func _ready() -> void:
 			"--shots": shots = kv[1]
 			"--god": god = true
 			"--die": die_at = float(kv[1])
+			"--dist": skip = float(kv[1])
 			"--level": warp = int(kv[1])
 			"--seed": seed(int(kv[1]))
 	_next = every
+	# only draw the frames we keep, so full runs stay quick without a GPU
+	if shots != "":
+		RenderingServer.render_loop_enabled = false
 
 
 func _process(dt: float) -> void:
@@ -49,6 +54,7 @@ func _process(dt: float) -> void:
 				_snap("title")
 			elif _frames > 45:
 				g.start()
+				g.world.dist = skip
 				if warp > 1:
 					g.level = warp
 					g.pending = 1
@@ -120,7 +126,8 @@ func _drive() -> void:
 func _snap(n: String) -> void:
 	_name = n
 	if shots != "":
-		_wait = 1
+		RenderingServer.render_loop_enabled = true
+		_wait = 3
 
 
 func _save(n: String) -> void:
@@ -128,3 +135,5 @@ func _save(n: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(shots.path_join(n + ".png"))
+	print("DRAW %s calls=%d tris=%d" % [n, RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
+	RenderingServer.render_loop_enabled = false

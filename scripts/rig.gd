@@ -6,7 +6,7 @@ const HINGE := -4.5
 const LEN := 14.5
 const HALF := 2.1
 const MOUNTS: Array[Vector3] = [Vector3(0, 4.45, 1.3), Vector3(0, 4.45, 12.6), Vector3(0, 4.45, 6.9), Vector3(0, 4.45, 4.1), Vector3(0, 4.45, 9.8)]
-const SEATS: Array[Vector3] = [Vector3(0.62, 4.4, 2.7), Vector3(-0.62, 4.4, 8.4), Vector3(0.62, 4.4, 11.2)]
+const SEATS: Array[Vector3] = [Vector3(0.62, 4.4, 8.4), Vector3(-0.62, 4.4, 11.2), Vector3(-0.62, 4.4, 5.5)]
 
 var g
 var hp := 100.0

@@ -8,7 +8,7 @@ const FAR := -230.0
 const PALETTES: Array[Dictionary] = [
 	{name = "THE SALTPAN", top = "2f8f9d", hor = "ffc49a", sun = "fff3c4", a = "f6c793", b = "eaa478", road = "8a6f83", amb = "7f74a8", light = "fff0d2", stars = 0.0, e = 1.25},
 	{name = "COPPER SHELF", top = "d9624a", hor = "ffd27a", sun = "fffbe0", a = "ef9a57", b = "d5713f", road = "7b5562", amb = "8d5f8c", light = "ffe0ac", stars = 0.0, e = 1.3},
-	{name = "THE GLOW FLATS", top = "1b1440", hor = "7a3f98", sun = "ff8fc0", a = "7f6fc0", b = "5f51a3", road = "3d3764", amb = "5a5fae", light = "c9c4ff", stars = 0.6, e = 0.95},
+	{name = "THE GLOW FLATS", top = "1b1440", hor = "b0609c", sun = "ffb0c8", a = "a295b8", b = "8478a2", road = "5d5674", amb = "9a92b8", light = "f0e6ff", stars = 0.6, e = 1.05},
 	{name = "STORM REACH", top = "33505a", hor = "b9d18f", sun = "f3ffd0", a = "b9b573", b = "93965c", road = "56605f", amb = "5f7f88", light = "eaffd8", stars = 0.0, e = 1.1},
 ]
 
@@ -177,6 +177,7 @@ func apply_palette(meters: float) -> void:
 	sun.light_energy = lerpf(a.e, b.e, w)
 	if _compat:
 		sun.light_energy *= 0.8
+		env.ambient_light_energy = 1.05
 	PixelActor.tint = Color.WHITE.lerp(sun.light_color, 0.55) * lerpf(1.0, 0.75, lerpf(a.stars, b.stars, w))
 	if g and g.state == g.PLAY and int(f) != region and w < 0.5:
 		region = int(f)

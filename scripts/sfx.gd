@@ -15,6 +15,11 @@ var _time := 0.0
 
 
 func _ready() -> void:
+	# headroom plus a limiter, so big fights stay loud without distorting
+	AudioServer.set_bus_volume_db(0, -4.0)
+	var lim := AudioEffectHardLimiter.new()
+	lim.ceiling_db = -5.0
+	AudioServer.add_bus_effect(0, lim)
 	for f in ["shot", "shotgun", "boom", "bigboom", "zap", "harpoon", "rocket", "pickup", "levelup", "select", "hit", "clang", "flame", "saw", "hurt", "boost", "horn", "warn", "evolve", "gameover", "laser"]:
 		_streams[f] = load("res://assets/audio/%s.wav" % f)
 	for i in 20:

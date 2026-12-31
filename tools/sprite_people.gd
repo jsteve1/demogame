@@ -409,15 +409,15 @@ func _auntie() -> void:
 # ---------------------------------------------------------------- Magpie raiders
 
 func _magpie(seat: float) -> Vector3:
-	var hide := Color("4b3566")
-	_torso_at(seat, Color("57506a"))
+	var hide := Color("7a4bb0")
+	_torso_at(seat, Color("8478a6"))
 	# feather cape: black, white and oil-sheen
 	for ring in 3:
 		for i in 11:
 			var a := deg_to_rad(-25 + i * 23.0 + ring * 9.0)
 			var r := 0.24 + ring * 0.09
 			var out := Vector3(cos(a), 0, sin(a) * 0.85)
-			var c: Color = [Color("23202e"), Color("eceaf4"), Color("2c5a7c")][(i + ring) % 3]
+			var c: Color = [Color("5a4a86"), Color("eceaf4"), Color("2f93b8")][(i + ring) % 3]
 			k.spike(Vector3(out.x * r, seat + 0.58 - ring * 0.12, out.z * r), Vector3(out.x * 0.1, -0.3 - ring * 0.05, out.z * 0.14 + _w(i + ring, 0.07)), 0.085, c)
 	for i in 4:
 		k.lathe(Vector3(0, seat + 0.1 + i * 0.1, 0), [Vector2(0.225, -0.02), Vector2(0.235, 0.0), Vector2(0.225, 0.02)], Color("b8b09c") if i % 2 else hide, Basis.from_scale(Vector3(1, 1, 0.75)), 11)
@@ -434,7 +434,7 @@ func _magpie(seat: float) -> Vector3:
 		k.ball(h + Vector3(s * 0.12, -0.05, -0.19), Vector3.ONE * 0.02, Look.INK, Basis.IDENTITY, 5, 4)
 	for i in 5:
 		var x := (i - 2) * 0.055
-		k.spike(h + Vector3(x, 0.17, 0.02), Vector3(x * 1.6, 0.27 - absf(x), 0.17 + _w(i, 0.05)), 0.045, [Color("23202e"), Color("eceaf4"), Look.LIME, Color("eceaf4"), Color("23202e")][i])
+		k.spike(h + Vector3(x, 0.17, 0.02), Vector3(x * 1.6, 0.27 - absf(x), 0.17 + _w(i, 0.05)), 0.045, [Color("5a4a86"), Color("eceaf4"), Look.LIME, Color("eceaf4"), Color("5a4a86")][i])
 	return h
 
 
@@ -443,28 +443,28 @@ func _torso_at(seat: float, col: Color) -> void:
 
 
 func _raider() -> void:
-	_legs(Color("4a4356"), Color("332c3d"), Color("b8b09c"), 0.22)
+	_legs(Color("6f6488"), Color("54466b"), Color("b8b09c"), 0.22)
 	_magpie(0.96)
 	_belt(0.98, 0.22, STRAP, Look.LIME)
 	var a := kick
 	var hand := Vector3(0.4, 1.85, -0.15).lerp(Vector3(0.18, 1.2, -0.62), a)
-	_limb(Vector3(0.27, 1.46, 0), Vector3(0.48, 1.55, -0.1), hand, 0.085, 0.075, 0.06, Color("57506a"), Color("b8b09c"))
+	_limb(Vector3(0.27, 1.46, 0), Vector3(0.48, 1.55, -0.1), hand, 0.085, 0.075, 0.06, Color("8478a6"), Color("b8b09c"))
 	_hand(hand, LEATHER)
 	var dir := Vector3(0.1, 0.9, 0.35).normalized().lerp(Vector3(0, 0.1, -1), a).normalized()
 	k.rod(hand - dir * 0.15, hand + dir * 0.5, 0.032, Color("9a5a34"), 6)
 	k.box(hand + dir * 0.5, Vector3(0.06, 0.3, 0.3), Color("c9ccd6"), Basis.looking_at(dir, Vector3.RIGHT))
 	k.spike(hand + dir * 0.5, dir * 0.26, 0.06, Color("c9ccd6"))
-	_limb(Vector3(-0.27, 1.46, 0), Vector3(-0.47, 1.3, -0.2), Vector3(-0.32, 1.42, -0.52), 0.085, 0.075, 0.06, Color("57506a"), Color("b8b09c"))
+	_limb(Vector3(-0.27, 1.46, 0), Vector3(-0.47, 1.3, -0.2), Vector3(-0.32, 1.42, -0.52), 0.085, 0.075, 0.06, Color("8478a6"), Color("b8b09c"))
 	_hand(Vector3(-0.31, 1.44, -0.56), LEATHER)
 
 
 func _rider() -> void:
 	# seated, gripping bars
 	for s: float in [-1.0, 1.0]:
-		_limb(Vector3(s * 0.13, 0.5, 0), Vector3(s * 0.32, 0.5, -0.38), Vector3(s * 0.3, 0.2, -0.22), 0.13, 0.11, 0.09, Color("4a4356"))
-		_boot(Vector3(s * 0.3, -0.16, -0.24), Color("332c3d"), Color("b8b09c"))
+		_limb(Vector3(s * 0.13, 0.5, 0), Vector3(s * 0.32, 0.5, -0.38), Vector3(s * 0.3, 0.2, -0.22), 0.13, 0.11, 0.09, Color("6f6488"))
+		_boot(Vector3(s * 0.3, -0.16, -0.24), Color("54466b"), Color("b8b09c"))
 	_magpie(0.48)
 	for s: float in [-1.0, 1.0]:
 		var j := _w(s, 0.02)
-		_limb(Vector3(s * 0.26, 0.98, 0), Vector3(s * 0.46, 0.8, -0.26), Vector3(s * 0.36, 0.76 + j, -0.6), 0.085, 0.075, 0.06, Color("57506a"), Color("b8b09c"))
+		_limb(Vector3(s * 0.26, 0.98, 0), Vector3(s * 0.46, 0.8, -0.26), Vector3(s * 0.36, 0.76 + j, -0.6), 0.085, 0.075, 0.06, Color("8478a6"), Color("b8b09c"))
 		_hand(Vector3(s * 0.36, 0.77 + j, -0.63), LEATHER)

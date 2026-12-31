@@ -62,6 +62,8 @@ godot --headless --fixed-fps 30 --path . -- --bot --secs=300
 
 The first checks the controls. The second lets a bot play a run and prints its progress.
 
+To continue work with an AI agent on your own PC, see `HANDOFF.md`.
+
 ## Credits
 
 Fonts: Bungee and Barlow Condensed, both under the SIL Open Font License (see `assets/fonts`).

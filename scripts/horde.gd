@@ -181,6 +181,7 @@ func spawn(kind: String, elite := false) -> Foe:
 	e.node.add_child(e.body)
 	for c: Array in CREWS.get(kind, []):
 		var a := PixelActor.make(c[0], c[2])
+		a.boost = 1.25
 		a.position = c[1]
 		e.node.add_child(a)
 		e.riders.append(a)
@@ -437,7 +438,7 @@ func _boss_mind(e: Foe, dt: float) -> Vector3:
 				g.fx.text(e.p + Vector3(0, 5, 0), "!!", Look.CORAL, 3.0)
 				g.sfx.play("horn", -8.0, 0.0, 1.3)
 	var ram := e.phase == 3 and e.atk < 2.1 and e.atk > 0.7
-	return Vector3(clampf(rig.x + e.side * (1.0 if ram else 12.5), -22, 22), 0, rig.z + sin(e.t * 0.45) * 7.0 + 1.0)
+	return Vector3(clampf(rig.x + e.side * (1.0 if ram else 10.5), -17, 17), 0, rig.z + sin(e.t * 0.45) * 6.0 - 4.0)
 
 
 # ---------------------------------------------------------------- damage
